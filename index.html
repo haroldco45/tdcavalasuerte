@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavas La Suerte - Tarjeta Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #FFD700; /* Amarillo Cavas */
+            --secondary-color: #008000; /* Verde La Suerte */
+            --accent-color: #FF0000; /* Rojo vibrante */
+            --dark-bg: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4b0082, #000);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor Principal */
+        .card-container {
+            width: 100%;
+            max-width: 450px;
+            background: url('https://images.unsplash.com/photo-1514525253361-b834bb0d075b?auto=format&fit=crop&q=80') center/cover;
+            position: relative;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            margin: 15px;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        /* Logo Extraído Visualmente */
+        .logo-box {
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-main {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            text-shadow: 4px 4px 0px var(--accent-color), 6px 6px 15px rgba(0,0,0,0.8);
+            line-height: 0.9;
+        }
+
+        .logo-sub {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 2.5rem;
+            color: white;
+            background: var(--secondary-color);
+            display: inline-block;
+            padding: 0 15px;
+            border-radius: 10px;
+            transform: rotate(-3deg);
+            margin-top: 10px;
+        }
+
+        /* Botones de Acción */
+        .actions {
+            display: grid;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .btn-ws { background: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+        .btn-call { background: #007bff; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4); }
+        .btn-pdf { background: var(--accent-color); box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4); }
+
+        /* Pie de página */
+        .footer {
+            margin-top: 40px;
+            font-size: 0.7rem;
+            color: #ccc;
+            opacity: 0.8;
+        }
+
+        /* Animaciones */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Control de Suscripción (Mensaje de error) */
+        #expired-msg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: black; z-index: 9999;
+            justify-content: center; align-items: center;
+            text-align: center; font-size: 1.5rem; padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="expired-msg">
+        <div>
+            <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: gold;"></i>
+            <p><br>Esta tarjeta digital requiere renovación.<br>Contacte al administrador.</p>
+        </div>
+    </div>
+
+    <div class="card-container" id="main-card">
+        <div class="overlay">
+            
+            <div class="logo-box">
+                <div class="logo-main">CAVAS</div>
+                <div class="logo-sub">La Suerte</div>
+            </div>
+
+            <p style="font-style: italic; margin-bottom: 20px;">¡Lo mejor en licores para tu fiesta!</p>
+
+            <div class="actions">
+                <a href="https://wa.me/573102617019?text=Hola%20Cavas%20La%20Suerte,%20quiero%20hacer%20un%20pedido" class="btn btn-ws">
+                    <i class="fab fa-whatsapp"></i> Pide por WhatsApp
+                </a>
+
+                <a href="tel:+573102617019" class="btn btn-call">
+                    <i class="fas fa-phone-alt"></i> Llamar Ahora
+                </a>
+
+                <a href="#" onclick="alert('Descargando catálogo...')" class="btn btn-pdf">
+                    <i class="fas fa-file-pdf"></i> Ver Catálogo PDF
+                </a>
+            </div>
+
+            <div class="footer">
+                <p>Fecha de consulta: 15/03/2026</p>
+                <p>App desarrollada por <strong>Vibras Positivas (3117700431)</strong></p>
+                <p>Derechos de Autor © 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CONTROL INVISIBLE DE SUSCRIPCIÓN
+         * Este código verifica la fecha y bloquea el acceso si ha vencido.
+         */
+        (function() {
+            const FECHA_VENCIMIENTO = "2027-03-15"; // Formato YYYY-MM-DD
+            const hoy = new Date();
+            const fechaLimite = new Date(FECHA_VENCIMIENTO);
+
+            // Ajuste de zona horaria Colombia si es necesario
+            if (hoy > fechaLimite) {
+                document.getElementById('main-card').style.display = 'none';
+                document.getElementById('expired-msg').style.display = 'flex';
+            }
+        })();
+    </script>
+</body>
+</html>
